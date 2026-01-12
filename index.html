@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>!</title>
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+background: black;
+color: red;
+font-family: Arial, sans-serif;
+font-size: 64px;
+font-weight: bold;
+text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div id="text"></div>
+
+<script>
+function beep() {
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const osc = audioCtx.createOscillator();
+osc.type = "square";
+osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+osc.connect(audioCtx.destination);
+osc.start();
+osc.stop(audioCtx.currentTime + 0.4);
+}
+
+// după 5 secunde
+setTimeout(() => {
+document.getElementById("text").innerText =
+"CONTUL TĂU A FOST SPART";
+beep();
+}, 5000);
+
+// după încă 5 secunde
+setTimeout(() => {
+document.getElementById("text").innerText =
+"TU AI VERIFICAT LINKUL?";
+beep();
+}, 10000);
+</script>
+
+</body>
+</html>
